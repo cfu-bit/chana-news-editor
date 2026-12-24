@@ -99,7 +99,7 @@ details summary{cursor:pointer;font-size:14px;padding:10px 0}
 <div id="pop" hidden></div></div>
 <div id="ed" class="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="本文"></div>
 <p class="hint">いちばん上に画像を置くと、タイトルの上に大きく入ります。画像は、ここに貼り付けたりドラッグしたりしても入ります。</p>
-<p class="fix">この下に、ECショップ・HP・Instagram・担当者・お問い合わせ・会社の住所・配信停止・プライバシーポリシーが自動で入ります。変えるときは「共通設定」から。</p>
+<p class="fix">この下に、ECショップ・HP・Instagram・担当者・会社の住所・配信停止・プライバシーポリシーが自動で入ります。変えるときは「共通設定」から。</p>
 </section>
 <section id="see" aria-label="仕上がり"><div class="sz"><button id="vPc" aria-pressed="true">パソコン</button><button id="vSp" aria-pressed="false">スマホ</button><p class="hint" id="imgnote"></p></div>
 <div id="frame"><div class="sj"><span id="sfrom"></span><b id="ssub"></b></div><div id="mail"></div></div></section>
@@ -140,14 +140,14 @@ const DEF={color:'#141412',pre:'■',suf:'■チャナカンパニーnews',from:
  ec:'https://chana-company-shop.com',hp:'https://chana-company.com/performance/',
  instaText:'アパレル向け / ホテル向け / 一般向けの3つの視点で発信しています。\nそれぞれのシーンに合った“良いモノづくり”をお届けします。',
  insta:'売場とブランドのためのアカウント | https://www.instagram.com/balmy__apparel/\n空間と体験価値のためのアカウント | https://www.instagram.com/balmy__ose/\n暮らしに寄り添うためのアカウント | https://www.instagram.com/balmy__hanger/',
- org:'株式会社チャナカンパニー　営業部',
- staff:'春日　理那 | r_kasuga@chana-company.com\n森瀬　あゆみ | a_morise@chana-company.com\n田島　未彩 | m_tajima@chana-company.com\n久松　彩香 | a_hisamatsu@chana-company.com\n安達　匠吾 | s_adachi@chana-company.com\n坂詰　優大 | y_sakatsume@chana-company.com',
- contactText:'お問い合わせはこちら',contact:'https://chana-company.com/contact1/',
+ org:'株式会社チャナカンパニー　営業本部',
+ staff:'久保 真 | s_kubo@chana-company.com\n森瀬 あゆみ | a_morise@chana-company.com\n木城 諒人 | r_kishiro@chana-company.com\n安達 匠吾 | s_adachi@chana-company.com\n久松 彩香 | a_hisamatsu@chana-company.com\n坂詰 優大 | y_sakatsume@chana-company.com\n野村 恒心 | k_nomura@chana-company.com',
+ contactText:'お問い合わせはこちら',contact:'',
  corp:'株式会社チャナカンパニー\n〒151-0051 東京都渋谷区千駄ヶ谷3-3-1 TH1 5F\nTEL 03-5775-4720',
  note:'このメールは送信専用メールアドレスから配信されております。\nご質問等ございましたら、弊社担当営業までお願いいたします。',
  stopText:'配信停止',stop:'((#配信停止リンク#))',stopRaw:'',
  privacyText:'プライバシーポリシー',privacy:'https://chana-company.com/privacy/'};
-const FIELDS=[['件名',['pre','件名の前につける文字'],['suf','件名の後ろにつける文字']],['冒頭',['greet','あいさつ',1],['logo','ロゴ画像のURL'],['home','ロゴを押したときのリンク先'],['lead','ロゴの下の文字（空欄なら出ません）']],['色',['color','ボタンの色','c']],['最新情報',['ec','ECショップのURL'],['hp','HPのURL'],['instaText','Instagramの説明',1],['insta','Instagram（1行に1つ「表示名 | URL」）',1]],['担当者（空欄なら出ません）',['org','見出し（会社名・部署）'],['staff','1行に1人「名前 | メールアドレス」',1]],['お問い合わせ',['contactText','ボタンの文字'],['contact','お問い合わせページのURL']],['末尾',['corp','会社名・住所・電話',1],['note','お断り文',1],['stopText','配信停止リンクの文字'],['stopRaw','配信停止リンクをURLのまま表示する（文字のリンクが動かないとき）','b'],['stop','配信停止リンク（Sansanの差し込み文字。通常は変更しません）'],['privacyText','プライバシーポリシーの文字'],['privacy','プライバシーポリシーのURL']]];
+const FIELDS=[['件名',['pre','件名の前につける文字'],['suf','件名の後ろにつける文字']],['冒頭',['greet','あいさつ',1],['logo','ロゴ画像のURL'],['home','ロゴを押したときのリンク先'],['lead','ロゴの下の文字（空欄なら出ません）']],['色',['color','ボタンの色','c']],['最新情報',['ec','ECショップのURL'],['hp','HPのURL'],['instaText','Instagramの説明',1],['insta','Instagram（1行に1つ「表示名 | URL」）',1]],['担当者（空欄なら出ません）',['org','見出し（会社名・部署）'],['staff','1行に1人「名前 | メールアドレス」',1]],['お問い合わせボタン（URLが空欄なら出ません）',['contactText','ボタンの文字'],['contact','お問い合わせページのURL']],['末尾',['corp','会社名・住所・電話',1],['note','お断り文',1],['stopText','配信停止リンクの文字'],['stopRaw','配信停止リンクをURLのまま表示する（文字のリンクが動かないとき）','b'],['stop','配信停止リンク（Sansanの差し込み文字。通常は変更しません）'],['privacyText','プライバシーポリシーの文字'],['privacy','プライバシーポリシーのURL']]];
 const TYPES={image:'画像',heading:'見出し',text:'文章',item:'商品（画像・名前・説明）',box:'囲みのお知らせ',button:'ボタン',line:'区切り線'};
 const B=(t,o={})=>({id:uid(),t,...o});
 const TPL=[['商品紹介','画像1枚と説明、ショップへのボタン',()=>({title:'〇〇のご紹介',tag:'今回のご紹介',blocks:[B('image'),B('heading',{h:'〇〇'}),B('text',{x:'〇〇の特長を入力します。'}),B('button',{h:'オンラインショップを見る',u:DEF.ec})]})],
@@ -251,7 +251,9 @@ function check(m){const w=[],all=[m.title,m.subject,...m.blocks.flatMap(b=>[b.h,
 
 /* ---- 状態 ---- */
 const LS={get(k){try{return JSON.parse(localStorage.getItem('cnews.'+k))}catch{return null}},set(k,v){try{localStorage.setItem('cnews.'+k,JSON.stringify(v));return true}catch{return false}}};
-const old=o=>{o={...DEF,...o};o.greet=o.greet.replace(/^BCCで失礼いたします。\s*/,'');o.instaText=o.instaText.replace(/^チャナカンパニーのInstagramは、/,'');if(o.lead==='DESIGNED IN TOKYO')o.lead='';return o};
+const hash=t=>[...String(t)].reduce((a,c)=>(a*31+c.codePointAt(0))|0,0);
+const diff=o=>Object.fromEntries(Object.entries(o).filter(([k,v])=>k in DEF&&v!==DEF[k]));
+const old=o=>{o={...o};if(o.org==='株式会社チャナカンパニー　営業部')delete o.org;if(hash(o.staff)===-909237119)delete o.staff;if(o.contact==='https://chana-company.com/contact1/')delete o.contact;o={...DEF,...o};o.greet=o.greet.replace(/^BCCで失礼いたします。\s*/,'');o.instaText=o.instaText.replace(/^チャナカンパニーのInstagramは、/,'');if(o.lead==='DESIGNED IN TOKYO')o.lead='';return o};
 const SEED={"newyear2027": {"id": "newyear2027", "up": 1797990087383, "subject": "【新年のご挨拶】1月6日(水)より通常営業いたします｜BALMY（チャナカンパニー）", "greet": "謹んで新年のご挨拶を申し上げます。\n旧年中は格別のご高配を賜り、厚く御礼申し上げます。", "title": "新年のご挨拶", "tag": "HAPPY NEW YEAR", "to": true, "blocks": [{"id": "my0t47yexydpm", "t": "image", "alt": "HAPPY NEW YEAR 2027 BALMY"}, {"id": "my0t47yeu1nz5", "t": "text", "x": "2027年も、貴社の店舗や客室空間の魅力をより一層引き立てるハンガー・備品のご提案を通じて、心地よい空間づくりのお手伝いができるよう努めてまいります。\u003cbr>\u003cbr>本年も変わらぬお引き立てを賜りますよう、心よりお願い申し上げます。"}, {"id": "my0t47yeyri14", "t": "box", "h": "年始営業開始日のご案内", "x": "\u003cb>2027年1月6日（水）より通常営業\u003c/b>\u003cbr>休業期間中にいただいたお問い合わせ・ご注文につきましては、1月6日（水）より順次対応させていただきます。"}, {"id": "my0t47yez21m5", "t": "button", "h": "公式サイト・製品一覧を見る", "u": "https://chana-company.com"}]}, "metal1223": {"id": "metal1223", "up": 1797989493014, "subject": "", "greet": "", "tag": "今回のご紹介", "title": "売場に高級感と存在感をプラスする「金属製ディスプレイ備品」のご紹介", "blocks": [{"id": "m1", "t": "image", "alt": "金属製のプレート型ディスプレイ備品", "u": "https://b0t9axmujk.execute-api.ap-northeast-1.amazonaws.com/prod/dbb1b2ca-6dba-4d79-82ae-3a27800e0530.png"}, {"id": "m2", "t": "heading", "h": "金属製"}, {"id": "m3", "t": "text", "x": "\u003cul>\u003cli>ステンレスや真鍮など、素材や仕上げにこだわったオリジナル製作が可能です。\u003c/li>\u003cli>棚や什器に取り付ける\u003cb>プレートタイプ\u003c/b>\u003c/li>\u003cli>商品横やカウンターに設置できる\u003cb>置き型タイプ\u003c/b>\u003c/li>\u003cli>ハンガーに取り付ける\u003cb>コの字、L字タイプ\u003c/b>\u003c/li>\u003c/ul>ゴールド・シルバー・ブラックなど、売場やブランドイメージに合わせた仕上げもご相談いただけます。\u003cbr>\u003cbr>SALE告知だけでなく、商品説明や素材・機能性の訴求、ブランドロゴの演出にもおすすめです。\u003cbr>既製品にはないオリジナルの形状・仕様で、売場づくりをお手伝いいたします。\u003cbr>\u003cbr>大型什器の作成も可能ですのでお気軽にお問い合わせください。"}, {"id": "m4", "t": "button", "h": "オンラインショップを見る", "u": "https://chana-company-shop.com"}, {"id": "m5", "t": "box", "h": "年末年始の休業のお知らせ", "x": "休業期間：12月26日（土）〜1月5日（火）\u003cbr>営業再開：1月6日（水）\u003cbr>\u003cbr>ご迷惑をおかけいたしますが、何卒ご理解のほどよろしくお願い申し上げます。"}]}};
 let S=old(LS.get('set2')),M=LS.get('cur')||JSON.parse(JSON.stringify(SEED.newyear2027)),list=LS.get('list')||SEED,hist=[],last=JSON.stringify(M),sel=null,db=null,assets=null,ready=false,tm,range=null,lkEd=null;
 const mine=new Set([M.up]);
@@ -375,7 +377,7 @@ $('rows').onclick=async e=>{const b=e.target.closest('[data-o]');if(!b)return;co
  if(k==='del'){if(!b.dataset.y){b.dataset.y=1;b.textContent='本当に削除する';return}clearTimeout(dbt['mails/'+m.id]);try{if(db)await db.doc('mails/'+m.id).delete()}catch{return toast('削除できませんでした')}delete list[m.id];LS.set('list',list);if(m.id===M.id)open(Object.values(list).sort((x,y)=>y.up-x.up)[0]||SAMPLE());rows()}};
 const drawSet=()=>$('sets').innerHTML=FIELDS.map(([h,...f])=>`<h3>${h}</h3>`+f.map(([k,l,t])=>`<label for="s_${k}">${l}</label>`+(t==='b'?`<input type="checkbox" id="s_${k}" data-s="${k}" ${S[k]?'checked':''} style="width:24px;height:24px">`:t===1?`<textarea id="s_${k}" data-s="${k}">${esc(S[k])}</textarea>`:t==='c'?`<input type="color" id="s_${k}" data-s="${k}" value="${esc(S[k])}" style="width:88px;height:44px"><p class="hint">ボタンの文字は白です。明るい色にすると読みにくくなります。</p>`:`<input type="text" id="s_${k}" data-s="${k}" value="${esc(S[k])}">`)).join('')).join('');
 $('bSet').onclick=()=>{drawSet();$('dSet').showModal()};
-$('sets').oninput=e=>{const k=e.target.dataset.s;if(!k)return;S[k]=e.target.type==='checkbox'?(e.target.checked?'1':''):e.target.value;LS.set('set2',S);later('config/main',()=>({...S}));see()};
+$('sets').oninput=e=>{const k=e.target.dataset.s;if(!k)return;S[k]=e.target.type==='checkbox'?(e.target.checked?'1':''):e.target.value;LS.set('set2',diff(S));later('config/main',()=>diff(S));see()};
 $('bOut').onclick=()=>{if(tm)commit();const w=check(M);$('chk').innerHTML=(w.length?w:['入力の抜けは見つかりませんでした。']).map(x=>`<li>${esc(x)}</li>`).join('');$('chk').className=w.length?'bad':'';$('osub').textContent=subject(M);$('raw').hidden=true;$('dOut').showModal()};
 $('dOut').onclick=async e=>{const b=e.target.closest('[data-c]');if(!b)return;const v={sub:subject,html:m=>build(m,false),txt:text}[b.dataset.c](M),o=b.textContent;try{await navigator.clipboard.writeText(v);b.textContent='コピーしました';setTimeout(()=>b.textContent=o,1800)}catch{const r=$('raw');r.hidden=false;r.value=v;r.focus();r.select();if(document.execCommand('copy')){r.hidden=true;b.textContent='コピーしました';setTimeout(()=>b.textContent=o,1800);return}toast('自動でコピーできません。下の枠の内容をコピーしてください')}};
 const tab=p=>{document.querySelector('main').className=p?'p':'w';$('tW').setAttribute('aria-pressed',!p);$('tP').setAttribute('aria-pressed',p)};$('tW').onclick=()=>tab(false);$('tP').onclick=()=>tab(true);
@@ -392,6 +394,6 @@ hot?.ready?hot.ready(boot):boot(hot?.data);
   if(M.up&&list[M.id]&&!n[M.id]&&!first)n[M.id]=list[M.id];list=n;LS.set('list',list);const r=n[M.id];
   if(first&&!M.up&&!tm&&Object.keys(n).length)open(Object.values(n).sort((a,b)=>b.up-a.up)[0]);else if(r&&r.up>M.up&&!mine.has(r.up))$('remote').hidden=false;
   first=false;if($('dList').open)rows()},()=>stat('一覧を読み込めません。このブラウザに保存します'));
- d.doc('config/main').onSnapshot(s=>{if(!s.exists||$('dSet').open)return;S=old(s.data());LS.set('set2',S);see()},()=>{})})();
+ d.doc('config/main').onSnapshot(s=>{if(!s.exists||$('dSet').open)return;S=old(s.data());LS.set('set2',diff(S));see()},()=>{})})();
 }
 </script></body></html>
